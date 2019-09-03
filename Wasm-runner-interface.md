@@ -60,3 +60,16 @@ Output:
 
 `[ {"meta": 99 }, {"blob": "e3b28442-ce39-11e9-96da-b72273d4cd71.out"} ]`
 
+# Merge
+
+```rust
+fn merge(a : Args, tasks : Vec<((u64, u64), (u64, Blob))>) -> () {
+....
+}
+```
+
+Execution:
+
+`(prg) merge tasks.json tasks_output.json -- args....`
+
+
