@@ -8,7 +8,7 @@ fn split(a : Args) -> Vec<(u64, u64)> {
 
 Execution:
 
-`(prg) split tasks.json args...`
+`(prg) split <work_dir> args...`
 
 Output:
  - file: tasks.json
