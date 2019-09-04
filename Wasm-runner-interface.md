@@ -7,7 +7,12 @@ Our API consists of just three methods:
 * execute
 * merge
 
-We assume that split and merge commands are executed on Requestor side, and execute can be executed at both sides:  Requestor (local mode) and Provider (Golem Unlimited and Brass Golem modes).
+We assume that `split` and `merge` commands are executed on Requestor side, and `execute` can be executed at both sides:  Requestor (local mode) and Provider (Golem Unlimited and Brass Golem modes).
+
+### Restrictions
+* `gwasm-runner` does not provide means for direct communication between `execute` invocations.
+* app is single step map-reduce app (just split-execute-merge, no subsequent iterations) 
+
 
 ## Split
 Cut problem into subproblems
