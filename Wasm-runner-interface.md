@@ -106,6 +106,7 @@ Consolidate results from subproblems into final result
 
 * file [`tasks.json`](#tasksjson) - a result from `split`
 * file `tasks_out.json` - outputs `task_out.json` from all executions put in json array
+* all output files from all executons (the `<uuid>.out` files)
 * command line arguments (same as in `split`)
 
 ##### output
