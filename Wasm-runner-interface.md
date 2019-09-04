@@ -85,7 +85,9 @@ fn execute((a, b) : (u64, u64)) -> (u64, Blob) {
 
 * file `e3b28442-ce39-11e9-96da-b72273d4cd71.out`
 
-# Merge
+## Merge
+
+Consolidate results from subproblems into final result
 
 #### synopsis
 
