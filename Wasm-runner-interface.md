@@ -1,22 +1,46 @@
-## Split
+This page specifies the interface between the `gwasm-runner` and wasm app.
 
+We consider API consisting of three methods:
+* split
+* execute
+* merge
+
+## Split
+Cut problem into subproblems
+
+#### synopsis
+`(app.wasm) split <work_dir> args...`
+
+
+#### input 
+* `work_dir` where output files will be saved
+* command-line arguments
+
+#### output:
+ - file: `tasks.json`
+ - file for each input blob: `<uuid>.in`
+ - file for output `<uuid>.out`
+
+##### tasks.json:
+`[ <task_def>, <task_def>, ... ]`
+
+##### task_def:
+` [ { meta: ... }, { blob: ...path... }, { output: ...path... } ]`
+
+ * meta - serde serialized + deserialized type
+ * blob - path to binary data
+ * output - a marker for output blob. (deduced from the `execute` signature).
+
+
+#### example
 ```rust
 fn split(a : Args) -> Vec<(u64, u64)> {
   vec![(10,20), (0,0)]
 }
 ```
 
-Execution:
-
-`(prg) split <work_dir> args...`
-
-Output:
- - file: tasks.json
- - for each blob: <uuid>.bin
-
-tasks.json:
-`[ <task_def>, <task_def>, ... ]`
-
+##### output
+tasks.json
 ```json
 [ 
    [ {"meta": 10 }, {"meta": 20 } ],
@@ -24,28 +48,26 @@ tasks.json:
 ]
 ```
 
-task_def:
-` [ { meta: ... }, { blob: ...path... } ]`
+## Execute
+Actual subproblem processing
 
- * meta - serde serialized + deserailized type
- * blob - path to binary data
- * output - marker for output blob. (from exec signature).
+#### synopsis
+`(app.wasm) exec task.json task_out.json`
 
-## Exec
+##### input
+* file `task.json`: single [`<task_def>`](#task_def) from `tasks.json` (a result of `split`)
 
+##### output
+file: task_out.json
+
+#### example
 ```rust
-fn exec((a,b) : (u64, u64)) -> (u64, Blob) {
+fn execute((a, b) : (u64, u64)) -> (u64, Blob) {
    ....
 }
 ```
-
-
-Execution:
-
-`(prg) exec task.json task_out.json`
-
-task.json: <task_def>
-
+##### input 
+* file `task.json`
 ```json
 [ 
   {"meta": 10 }, 
@@ -54,22 +76,36 @@ task.json: <task_def>
   {"output": "e3b28442-ce39-11e9-96da-b72273d4cd71.out" }
 ]
 ```
+* file `dac318c4-ce39-11e9-9817-c380b730377d.in`
 
-Output:
-* file: task_out.json
+##### output
+* file `task_out.json`
 
 `[ {"meta": 99 }, {"blob": "e3b28442-ce39-11e9-96da-b72273d4cd71.out"} ]`
 
+* file `e3b28442-ce39-11e9-96da-b72273d4cd71.out`
+
 # Merge
+
+#### synopsis
+
+`(app.wasm) merge tasks.json tasks_out.json -- args....`
+
+##### input
+
+* file [`tasks.json`](#tasksjson) - a result from `split`
+* file `tasks_out.json` - outputs `task_out.json` from all executions put in json array
+* command line arguments (same as in `split`)
+
+##### output
+Unrestricted. Arbitrarily defined by app creator. Probably output file or sth written to stdout.
+
+#### example
 
 ```rust
 fn merge(a : Args, tasks : Vec<((u64, u64), (u64, Blob))>) -> () {
 ....
 }
 ```
-
-Execution:
-
-`(prg) merge tasks.json tasks_output.json -- args....`
 
 
