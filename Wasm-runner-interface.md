@@ -1,9 +1,13 @@
 This page specifies the interface between the `gwasm-runner` and wasm app.
 
-We consider API consisting of three methods:
+A wasm app is compatible with `gwasm-runner` if it conforms to described below command-line API and json schemas for input and output metadata files.
+
+Our API consists of just three methods:
 * split
 * execute
 * merge
+
+We assume that split and merge commands are executed on Requestor side, and execute can be executed at both sides:  Requestor (local mode) and Provider (Golem Unlimited and Brass Golem modes).
 
 ## Split
 Cut problem into subproblems
