@@ -36,7 +36,7 @@ Cut problem into subproblems
 ##### task_def:
 ` [ { meta: ... }, { blob: ...path... }, { output: ...path... } ]`
 
- * meta - serde serialized + deserialized type
+ * meta - json serialized value
  * blob - path to binary data
  * output - a marker for output blob. (deduced from the `execute` signature).
 
@@ -119,5 +119,3 @@ fn merge(a : Args, tasks : Vec<((u64, u64), (u64, Blob))>) -> () {
 ....
 }
 ```
-
-
