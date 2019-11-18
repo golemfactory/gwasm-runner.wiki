@@ -71,7 +71,7 @@ file: task_out.json
 
 #### example
 ```rust
-fn execute((a, b) : (u64, u64)) -> (u64, Blob) {
+fn execute((a, b, out) : (u64, u64, Output)) -> (u64, Blob) {
    ....
 }
 ```
@@ -81,7 +81,6 @@ fn execute((a, b) : (u64, u64)) -> (u64, Blob) {
 [ 
   {"meta": 10 }, 
   {"meta": 20 },
-  {"blob": "dac318c4-ce39-11e9-9817-c380b730377d.in" }
   {"output": "e3b28442-ce39-11e9-96da-b72273d4cd71.out" }
 ]
 ```
